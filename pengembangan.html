@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pengembangan Inovasi – Pengadilan Agama Kabupaten Lombok Utara</title>
+<meta name="description" content="Informasi pengembangan inovasi digital layanan Pengadilan Agama Kabupaten Lombok Utara.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-dark:#07130f;
+  --bg-mid:#0d241c;
+  --panel:rgba(15,39,30,.78);
+  --panel-strong:rgba(19,49,38,.92);
+  --emerald:#10b981;
+  --emerald-glow:rgba(16,185,129,.35);
+  --gold:#f0c456;
+  --gold-soft:rgba(240,196,86,.18);
+  --text:#f3fdf8;
+  --muted:#a7c4b8;
+  --border:rgba(240,196,86,.24)
+}
+*{box-sizing:border-box;margin:0}
+body{
+  min-height:100vh;
+  font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 15% 15%,rgba(16,185,129,.2),transparent 42%),
+    radial-gradient(circle at 85% 20%,rgba(240,196,86,.14),transparent 45%),
+    linear-gradient(145deg,var(--bg-dark),var(--bg-mid));
+  background-attachment:fixed;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:20px
+}
+.topbar{
+  width:100%;
+  max-width:1120px;
+  padding:16px 22px;
+  border-radius:18px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  backdrop-filter:blur(14px);
+  box-shadow:0 12px 35px rgba(0,0,0,.35);
+  margin-bottom:22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap
+}
+.topbar h1{font-size:1.05rem;font-weight:700;letter-spacing:.3px;color:var(--gold);text-transform:uppercase}
+.topbar p{font-size:.82rem;color:var(--muted);margin-top:2px}
+.btn-back{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 18px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:var(--panel-strong);
+  color:var(--gold);
+  text-decoration:none;
+  font-size:.85rem;
+  font-weight:600;
+  transition:.2s
+}
+.btn-back:hover{border-color:var(--gold);background:var(--gold-soft)}
+
+.container{
+  width:100%;
+  max-width:1120px;
+  display:flex;
+  flex-direction:column;
+  gap:22px
+}
+
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:24px;
+  backdrop-filter:blur(14px);
+  box-shadow:0 16px 40px rgba(0,0,0,.4)
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:5px 12px;
+  border-radius:999px;
+  font-size:.75rem;
+  font-weight:600;
+  color:var(--gold);
+  background:var(--gold-soft);
+  border:1px solid var(--border);
+  margin-bottom:10px;
+  text-transform:uppercase;
+  letter-spacing:.5px
+}
+
+.card h2{font-size:1.32rem;color:var(--text);margin-bottom:8px}
+.card > p{font-size:.93rem;color:var(--muted);line-height:1.6;margin-bottom:18px}
+
+/* Video Potrait 9:16 langsung play saat diklik */
+.video-box{
+  position:relative;
+  width:100%;
+  max-width:340px;
+  margin:0 auto;
+  aspect-ratio:9/16;
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid rgba(240,196,86,.35);
+  background:#040d0a;
+  cursor:pointer;
+  box-shadow:0 12px 30px rgba(0,0,0,.5)
+}
+.video-box video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block
+}
+.video-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,rgba(7,19,15,.85),rgba(7,19,15,.35));
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:16px;
+  text-align:center;
+  transition:opacity .3s ease
+}
+.video-box.playing .video-overlay{
+  opacity:0;
+  pointer-events:none
+}
+.play-btn{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  border:2px solid var(--gold);
+  background:linear-gradient(135deg,var(--emerald),#059669);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 0 30px var(--emerald-glow);
+  transition:transform .25s ease,box-shadow .25s ease
+}
+.video-box:hover .play-btn{
+  transform:scale(1.08);
+  box-shadow:0 0 40px rgba(240,196,86,.45)
+}
+.play-btn svg{width:28px;height:28px;margin-left:4px;fill:currentColor}
+.overlay-label{
+  font-size:.86rem;
+  font-weight:600;
+  color:var(--text);
+  background:rgba(0,0,0,.52);
+  padding:6px 14px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.15)
+}
+
+.video-thumb{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:1;
+  transition:opacity .3s ease
+}
+.video-overlay{
+  z-index:2 /* Pastikan tombol play berada di atas gambar thumbnail */
+}
+.video-box.playing .video-thumb,
+.video-box.playing .video-overlay{
+  opacity:0;
+  pointer-events:none
+}
+
+/* Bagian 1 Gambar & Teks */
+.showcase{
+  display:grid;
+  grid-template-columns:1fr 1.15fr;
+  gap:24px;
+  align-items:center
+}
+@media(max-width:860px){.showcase{grid-template-columns:1fr}}
+
+.img-frame{
+  width:100%;
+  aspect-ratio:16/20;
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid rgba(240,196,86,.32);
+  background:var(--panel-strong)
+}
+.img-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block
+}
+
+.content-text h3{
+  font-size:1.2rem;
+  color:var(--gold);
+  margin-bottom:10px
+}
+.content-text p{
+  font-size:.94rem;
+  color:var(--text);
+  line-height:1.7;
+  margin-bottom:12px
+}
+.content-text p:last-child{
+  color:var(--muted);
+  margin-bottom:0
+}
+
+footer{
+  max-width:1120px;
+  font-size:.75rem;
+  color:var(--muted);
+  text-align:center;
+  padding:20px 8px 6px
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div>
+    <h1>Pengembangan Inovasi Hologram Tube Kiosk</h1>
+    <p>Pengadilan Agama Kabupaten Lombok Utara</p>
+  </div>
+  <a href="index.html" class="btn-back">← Kembali ke Beranda</a>
+</header>
+
+<main class="container">
+  <!-- 1. Video Potrait Langsung Play Saat Diklik -->
+  <section class="card">
+    <span class="badge">Video Inovasi</span>
+    <h2>Inovasi Hologram Tube Layanan Digital Peradilan Agama Kabupaten Lombok Utara</h2>
+    <p>Klik langsung pada video vertikal di bawah ini untuk memutar tayangan pengembangan inovasi hologram tube layanan informasi dan pendampingan pencari keadilan di Pengadilan Agama Kabupaten Lombok Utara.</p>
+
+<div class="video-box" id="videoBox" role="button" tabindex="0" aria-label="Putar video pengembangan inovasi">
+  <!-- Gambar Thumbnail Potrait (9:16) -->
+  <img src="inovasi-thumb.jpg" alt="Thumbnail Video Inovasi" class="video-thumb">
+
+  <video id="inovasiVideo" preload="metadata" playsinline>
+    <source src="inovasi.mp4" type="video/mp4">
+    Browser Anda tidak mendukung pemutaran video HTML5.
+  </video>
+
+  <div class="video-overlay" id="videoOverlay">
+    <div class="play-btn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    </div>
+    <span class="overlay-label">Klik untuk Langsung Memutar Video</span>
+  </div>
+</div>
+  </section>
+
+  <!-- 2. Satu Gambar & Teks -->
+  <section class="card">
+    <div class="showcase">
+      <div class="img-frame">
+        <img src="inovasi-gambar.jpg" alt="Ilustrasi pengembangan inovasi layanan digital Pengadilan Agama Kabupaten Lombok Utara" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23133126%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22%23f0c456%22 font-family=%22sans-serif%22 font-size=%2222%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>Gambar Inovasi (inovasi-gambar.jpg)</text></svg>'">
+	  </div>
+
+      <div class="content-text">
+        <span class="badge">Arah Pengembangan</span>
+        <h3>Transformasi Layanan Informasi Berbasis Asisten Virtual & Multimedia Dengan Media Hologram</h3>
+        <p>Pengembangan inovasi ini diarahkan untuk mempermudah masyarakat Kabupaten Lombok Utara mengakses informasi persyaratan perkara, alur layanan, serta panduan administrasi peradilan secara cepat, jelas, dan mudah dipahami kapan saja.</p>
+        <p>Melalui pemaduan asisten percakapan interaktif, holografik dan menarik, dengan teknologi 3D, keluaran suara bahasa Indonesia, serta media visual dan video panduan terpadu, layanan informasi dirancang agar lebih ramah pengguna, transparan, dan mendukung peningkatan kualitas pelayanan publik secara berkelanjutan.</p>
+	    <p><center><img width="70%" src="rakit.jpg" alt="Proses Perakitan Prototype"></p>
+        <p>Gambar Proses Perakitan Prototype</p>		
+	  </div> 
+    </div>
+  </section>
+</main>
+
+<footer>
+  Inovasi ini Hak Cipta dari Pengadilan Agama Kabupaten Lombok Utara.  
+</footer>
+
+<script>
+const videoBox = document.getElementById('videoBox');
+const video = document.getElementById('inovasiVideo');
+
+function playInovasiVideo() {
+  if (video.paused || video.ended) {
+    video.controls = true;
+    videoBox.classList.add('playing');
+    video.play().catch(() => {
+      videoBox.classList.remove('playing');
+    });
+  }
+}
+
+videoBox.addEventListener('click', () => {
+  if (!videoBox.classList.contains('playing')) {
+    playInovasiVideo();
+  }
+});
+
+videoBox.addEventListener('keydown', (e) => {
+  if ((e.key === 'Enter' || e.key === ' ') && !videoBox.classList.contains('playing')) {
+    e.preventDefault();
+    playInovasiVideo();
+  }
+});
+
+video.addEventListener('ended', () => {
+  video.controls = false;
+  videoBox.classList.remove('playing');
+});
+</script>
+</body>
+</html>

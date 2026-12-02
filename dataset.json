@@ -1,0 +1,177 @@
+{
+    "intents": [
+        {
+            "tag": "Gugatan_Cerai",
+            "patterns": [
+                "Syarat mengajukan gugatan cerai?",
+                "Apa saja syarat mengajukan gugatan cerai?",
+                "Apa yang harus disiapkan untuk gugatan cerai?",
+                "Apa dokumen yang diperlukan untuk gugatan cerai?"
+            ],
+            "responses": [
+                "1. Surat Gugatan atau Surat Permohonan. 2. Fotokopi KTP dan Kartu Keluarga (apabila alamat KTP tidak sesuai dengan alamat tempat tinggal saat ini, maka melampirkan surat keterangan dari Ketua RT atau Desa atau kelurahan) 3. Buku Nikah asli atau duplikat asli buku nikah dari KUA yang menerbitkan buku nikah. 4. Alamat lengkap suami dan istri saat ini apabila sudah berpisah tempat tinggal, menyertai Jalan, Gang, Nomor, RT, Desa atau Kelurahan, Kecamatan, Kabupaten. 5. Apabila tidak mengetahui alamat suami atau istri, melampirkan surat keterangan gaib dari RT diketahui desa atau lurah. 6. Apabila perceraian dikomulasikan dengan Hak Asuh Anak, maka melampirkan Akta Kelahiran anak-anak tersebut. 7. Apabila status Pemohon atau Penggugat adalah PNS, TNI, POLRI atau Karyawan Tetap BUMN atau BUMD, maka harus melampirkan surat izin perceraian dahulu. 8. Apabila suami atau istri dipenjara, maka melampirkan salinan putusan dari Pengadilan Negeri yang berisi hasil persidangan dan vonis penjara."
+            ]
+        },
+        {
+            "tag": "Gugat_Waris",
+            "patterns": [
+                "Apa saja persyaratan untuk mengajukan gugatan waris?",
+                "Apa syarat mengurus gugat waris?",
+                "Gugat waris perlu dokumen apa saja?"
+            ],
+            "responses": [
+                "1. Surat gugatan dengan posita yang jelas dan terperinci. 2. Identitas lengkap semua ahli waris, termasuk nama, bin/binti, TTL, NIK, pendidikan, pekerjaan, alamat lengkap. 3. Fotokopi buku nikah Pewaris. 4. Fotokopi KTP dan KK semua ahli waris. 5. Fotokopi akta kelahiran ahli waris. 6. Fotokopi surat objek waris atau rincian harta. 7. Surat keterangan kewarisan dari desa atau kelurahan diketahui camat. 8. Bagan silsilah keturunan diketahui RT, desa, lurah, camat. 9. Akta kematian dari disdukcapil. 10. Semua berkas asli dibawa saat persidangan."
+            ]
+        },
+        {
+            "tag": "Hak_Asuh_Anak",
+            "patterns": [
+                "Apa saja syarat mengajukan hak asuh anak?",
+                "Bagaimana cara mengurus hak asuh anak?"
+            ],
+            "responses": [
+                "1. Surat Gugatan. 2. Fotokopi KTP dan Kartu Keluarga. 3. Fotokopi akta cerai. 4. Fotokopi akta kelahiran anak. 5. Identitas lengkap mantan suami dan istri. 6. Jika anak berada pada orang lain, lampirkan identitas lengkap orang tersebut. 7. Semua berkas asli dibawa saat persidangan."
+            ]
+        },
+        {
+            "tag": "Harta_Bersama",
+            "patterns": [
+                "Apa saja syarat gugat harta bersama?",
+                "Apa yang diperlukan untuk menggugat harta gono gini?"
+            ],
+            "responses": [
+                "1. Surat gugatan dengan alasan yang jelas dan terperinci. 2. Fotokopi akta cerai. 3. Fotokopi bukti kepemilikan harta atau rincian lengkap. 4. Identitas lengkap mantan suami dan istri. 5. Semua berkas asli dibawa saat persidangan."
+            ]
+        },
+        {
+            "tag": "Isbat_Nikah_dan_Perceraian",
+            "patterns": [
+                "Apa syarat isbat nikah disertai dengan perceraian?",
+                "Dokumen untuk isbat nikah dan perceraian apa saja?"
+            ],
+            "responses": [
+                "1. Surat Gugatan atau Permohonan. 2. Fotokopi KTP dan KK. 3. Alamat lengkap suami dan istri. 4. Surat Keterangan Tidak Terdaftar dari KUA. 5. Informasi nikah siri lengkap. 6. Dokumen status cerai atau kematian pasangan. 7. Jika disertai hak asuh anak, lampirkan akta kelahiran anak."
+            ]
+        },
+        {
+            "tag": "Nafkah_Anak",
+            "patterns": [
+                "Apa saja syarat mengajukan nafkah anak?",
+                "Bagaimana cara menuntut nafkah anak?"
+            ],
+            "responses": [
+                "1. Surat Gugatan. 2. Fotokopi KTP dan KK. 3. Fotokopi akta cerai. 4. Fotokopi akta kelahiran anak. 5. Slip gaji ayah. 6. Identitas lengkap mantan pasangan. 7. Semua berkas asli dibawa saat persidangan."
+            ]
+        },
+        {
+            "tag": "Pembatalan_Nikah",
+            "patterns": [
+                "Apa saja syarat pembatalan nikah?",
+                "Bagaimana cara mengajukan pembatalan pernikahan?"
+            ],
+            "responses": [
+                "1. Surat Permohonan. 2. Fotokopi KTP dan KK. 3. Fotokopi Buku Nikah. 4. Identitas jelas para pihak. 5. Semua berkas asli dibawa saat persidangan."
+            ]
+        },
+        {
+            "tag": "Izin_Poligami",
+            "patterns": [
+                "Apa saja syarat izin poligami?",
+                "Bagaimana cara mengurus izin poligami?"
+            ],
+            "responses": [
+                "1. Surat Permohonan. 2. Fotokopi KTP dan KK. 3. Fotokopi Buku Nikah atau Duplikat Akta Nikah. 4. Fotokopi slip gaji atau penghasilan. 5. Surat pernyataan berlaku adil dari suami. 6. Surat pernyataan tidak keberatan dari istri pertama dan calon istri kedua. 7. Fotokopi bukti kepemilikan harta bersama istri pertama. 8. Surat keterangan dokter jika istri pertama sakit. 9. Identitas lengkap suami, istri pertama, dan calon istri kedua. 10. Semua berkas asli dibawa saat persidangan."
+            ]
+        },
+        {
+            "tag": "Asal_Usul_Anak",
+            "patterns": [
+                "Apa syarat permohonan asal usul anak?",
+                "Bagaimana prosedur asal usul anak?"
+            ],
+            "responses": [
+                "1. Surat Permohonan. 2. Pihak yang mengajukan adalah orangtua. 3. Fotokopi KK. 4. Fotokopi Surat Keterangan Kelahiran Anak atau Akta Kelahiran. 5. Fotokopi buku nikah orangtua. 6. Semua berkas asli dibawa saat persidangan."
+            ]
+        },
+        {
+            "tag": "Dispensasi_Nikah",
+            "patterns": [
+                "Apa saja syarat dispensasi nikah?",
+                "Bagaimana mengajukan dispensasi nikah?"
+            ],
+            "responses": [
+                "1. Surat Permohonan. 2. Surat Penolakan dari KUA. 3. Surat Keterangan Sehat dari puskesmas. 4. Jika catin perempuan hamil, sertakan surat keterangan hamil. 5. Fotokopi KTP dan KK kedua orangtua. 6. Fotokopi identitas anak (KTP/akta lahir). 7. Fotokopi ijazah terakhir atau surat sekolah. 8. Pihak pengaju adalah kedua orangtua. 9. Sertakan dokumen kondisi orangtua (cerai, meninggal, tidak diketahui, dll). 10. Surat komitmen orangtua. 11. Fotokopi Akta Cerai atau Surat Kematian (jika duda/janda). 12. Surat Konseling dari Puskesmas. 13. Kedua orangtua wajib hadir saat sidang."
+            ]
+        },
+        {
+            "tag": "Isbat_Nikah",
+            "patterns": [
+                "Apa saja syarat isbat nikah?",
+                "Bagaimana prosedur pengesahan nikah?"
+            ],
+            "responses": [
+                "1. Surat Permohonan. 2. Fotokopi KTP dan KK. 3. Surat dari KUA tentang pernikahan siri. 4. Pengaju adalah suami dan istri, atau ahli waris jika salah satu meninggal. 5. Dokumen status perkawinan sebelumnya. 6. Semua berkas asli dibawa saat persidangan, termasuk data nikah lengkap. 7. Informasi daerah menikah. 8. Status saat menikah (Jejaka/Duda - Perawan/Janda)."
+            ]
+        },
+        {
+            "tag": "Pencegahan_Nikah",
+            "patterns": [
+                "Bagaimana cara mencegah pernikahan?",
+                "Apa saja syarat pencegahan nikah?"
+            ],
+            "responses": [
+                "1. Surat Permohonan. 2. Pengaju adalah wali yang tidak setuju. 3. Fotokopi KTP. 4. Identitas jelas calon pengantin yang dicegah nikahnya."
+            ]
+        },
+        {
+            "tag": "Penetapan_Ahli_Waris",
+            "patterns": [
+                "Bagaimana cara menetapkan ahli waris?",
+                "Apa syarat penetapan ahli waris?"
+            ],
+            "responses": [
+                "1. Surat permohonan yang jelas dan terperinci. 2. Identitas lengkap semua ahli waris. 3. Fotokopi buku nikah Pewaris. 4. Fotokopi KTP dan KK ahli waris. 5. Fotokopi akta kelahiran ahli waris. 6. Bukti harta waris lengkap. 7. Surat kewarisan dari desa/lurah diketahui camat. 8. Bagan silsilah keluarga. 9. Akta kematian pewaris dan ahli waris lain jika ada. 10. Semua berkas asli dibawa saat persidangan."
+            ]
+        },
+        {
+            "tag": "Pengangkatan_Anak",
+            "patterns": [
+                "Apa syarat pengangkatan anak?",
+                "Bagaimana prosedur mengangkat anak?"
+            ],
+            "responses": [
+                "1. Surat Permohonan. 2. Pihak pengaju adalah orangtua angkat. 3. Fotokopi KK orangtua angkat dan kandung. 4. Fotokopi buku nikah. 5. Fotokopi akta kelahiran anak. 6. Surat dari Dinas Sosial. 7. Surat medis jika tidak bisa punya anak. 8. Agama orangtua dan anak harus sama. 9. Semua berkas asli dibawa saat persidangan."
+            ]
+        },
+        {
+            "tag": "Perwalian",
+            "patterns": [
+                "Apa saja syarat permohonan perwalian?",
+                "Bagaimana prosedur penetapan wali anak?"
+            ],
+            "responses": [
+                "1. Surat Permohonan. 2. Fotokopi Buku Nikah orangtua. 3. Fotokopi KK. 4. Fotokopi akta kelahiran anak. 5. Dokumen cerai atau kematian orangtua jika ada. 6. Surat persetujuan pasangan pemohon jika sudah menikah. 7. Surat kesediaan menjadi wali. 8. Surat pernyataan tidak melakukan kekerasan atau eksploitasi. 9. Persetujuan dari orangtua anak. 10. Jika permohonan kontensius, lampirkan gugatan. 11. Semua berkas asli dibawa saat persidangan."
+            ]
+        },
+        {
+            "tag": "Wali_Adhal",
+            "patterns": [
+                "Apa itu wali adhal dan bagaimana prosedurnya?",
+                "Bagaimana mengajukan permohonan wali adhal?"
+            ],
+            "responses": [
+                "1. Surat Permohonan. 2. Pengaju adalah calon pengantin perempuan. 3. Surat Penolakan dari KUA. 4. Fotokopi KTP dan KK. 5. Identitas wali yang tidak setuju. 6. Semua berkas asli dibawa saat persidangan."
+            ]
+        },
+        {
+            "tag": "Permohonan_Eksekusi",
+            "patterns": [
+                "Apa saja syarat permohonan eksekusi?",
+                "Bagaimana cara mengajukan permohonan eksekusi?"
+            ],
+            "responses": [
+                "1. Surat Permohonan. 2. Fotokopi KTP. 3. Fotokopi salinan putusan."
+            ]
+        }
+    ]
+}

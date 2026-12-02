@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asisten Virtual – Pengadilan Agama Kabupaten Lombok Utara</title>
+<meta name="description" content="Tanya jawab persyaratan layanan Pengadilan Agama Kabupaten Lombok Utara.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://code.responsivevoice.org/responsivevoice.js?key=AbRyBvQR" async></script>
+<style>
+:root{--bg-dark:#07130f;--bg-mid:#0d241c;--panel:rgba(15,39,30,.78);--panel-strong:rgba(19,49,38,.92);--emerald:#10b981;--emerald-glow:rgba(16,185,129,.35);--gold:#f0c456;--gold-soft:rgba(240,196,86,.18);--text:#f3fdf8;--muted:#a7c4b8;--border:rgba(240,196,86,.24)}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;color:var(--text);background:radial-gradient(circle at 15% 15%,rgba(16,185,129,.2),transparent 42%),radial-gradient(circle at 85% 20%,rgba(240,196,86,.14),transparent 45%),linear-gradient(145deg,var(--bg-dark),var(--bg-mid));background-attachment:fixed;display:flex;flex-direction:column;align-items:center;padding:20px}
+.topbar{width:100%;max-width:1120px;padding:14px 20px;border-radius:18px;background:var(--panel);border:1px solid var(--border);backdrop-filter:blur(14px);box-shadow:0 12px 35px rgba(0,0,0,.35);margin-bottom:18px}
+.topbar h1{font-size:1.05rem;font-weight:700;letter-spacing:.3px;color:var(--gold);text-transform:uppercase}
+.topbar p{font-size:.82rem;color:var(--muted);margin-top:2px}
+main{width:100%;max-width:1120px;display:grid;grid-template-columns:380px 1fr;gap:20px;flex:1}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+#stage{background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:20px;backdrop-filter:blur(14px);display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+#stage::before{content:"";position:absolute;inset:-40% -40% auto -40%;height:220px;background:radial-gradient(circle,var(--emerald-glow),transparent 70%);pointer-events:none}
+.who{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:.8rem;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.12);margin-bottom:14px;z-index:1}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--emerald);box-shadow:0 0 10px var(--emerald)}
+.speaking .dot{background:var(--gold);box-shadow:0 0 12px var(--gold);animation:pulse .9s infinite alternate}
+@keyframes pulse{from{transform:scale(.95)}to{transform:scale(1.25)}}
+.frame{width:280px;height:360px;border-radius:20px;overflow:hidden;border:1px solid rgba(240,196,86,.35);background:radial-gradient(circle at bottom,rgba(16,185,129,.25),rgba(6,17,13,.92));display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+#character{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.wavebar{display:flex;align-items:center;gap:5px;height:28px;margin-top:14px;z-index:1}
+.wavebar span{width:4px;height:8px;border-radius:999px;background:var(--gold);opacity:.35}
+.speaking .wavebar span{opacity:1;animation:wave .55s ease-in-out infinite alternate}
+.speaking .wavebar span:nth-child(2){animation-delay:.1s}.speaking .wavebar span:nth-child(3){animation-delay:.2s}
+.speaking .wavebar span:nth-child(4){animation-delay:.3s}.speaking .wavebar span:nth-child(5){animation-delay:.15s}
+@keyframes wave{from{height:6px}to{height:24px}}
+.quick{width:100%;margin-top:16px;z-index:1}
+.quick h2{font-size:.78rem;font-weight:500;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.6px}
+#chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:.78rem;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:var(--text);cursor:pointer}
+.chip:hover{border-color:var(--gold);background:var(--gold-soft)}
+.chat-card{background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:20px;backdrop-filter:blur(14px);display:flex;flex-direction:column;height:560px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+#chat{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding-right:6px;margin-bottom:14px;scroll-behavior:smooth}
+.msg{max-width:84%;padding:12px 15px;border-radius:16px;line-height:1.55;font-size:.94rem;animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.msg::before{display:block;font-size:.72rem;color:var(--gold);margin-bottom:4px;font-weight:600}
+.bot{align-self:flex-start;background:var(--panel-strong);border:1px solid rgba(16,185,129,.28);border-bottom-left-radius:4px}
+.bot::before{content:"Asisten Layanan"}
+.user{align-self:flex-end;background:linear-gradient(135deg,#059669,#047857);color:#fff;border-bottom-right-radius:4px}
+.user::before{content:"Anda"}
+.msg ol{padding-left:1.2em;display:grid;gap:5px;margin-top:4px}
+.msg ol li::marker{color:var(--gold);font-weight:600}
+.typing span{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:var(--muted);animation:pulse 1s infinite alternate}
+.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+form{display:flex;gap:10px}
+#userInput{flex:1;min-width:0;padding:12px 16px;font:inherit;font-size:.95rem;border-radius:14px;border:1px solid var(--border);background:rgba(6,18,13,.85);color:var(--text);outline:none}
+#userInput::placeholder{color:var(--muted)}
+#userInput:focus{border-color:var(--gold)}
+button{font:inherit;cursor:pointer}
+.ico{width:46px;border-radius:14px;border:1px solid var(--border);background:var(--panel-strong);color:var(--text);font-size:1.05rem;flex:none;transition:.2s}
+.ico:hover,.ico.on{border-color:var(--gold);background:var(--gold-soft)}
+.send{padding:12px 20px;border-radius:14px;border:0;background:linear-gradient(135deg,var(--gold),#d99b1e);color:#161204;font-weight:700}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+footer{max-width:1120px;font-size:.75rem;color:var(--muted);text-align:center;padding:16px 8px 4px}
+@media(max-width:900px){.frame{width:220px;height:280px}.chat-card{height:520px}.msg{max-width:94%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <h1>Pengadilan Agama Kabupaten Lombok Utara</h1>
+ <p>Asisten informasi layanan peradilan &amp; persyaratan perkara</p>
+</header>
+<main>
+ <aside id="stage">
+  <div class="who"><span class="dot"></span><span id="status">Siap membantu</span></div>
+  <div class="frame"><img id="character" src="mouth-closed.gif" alt="Petugas virtual Pengadilan Agama"></div>
+  <div class="wavebar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="quick"><h2>Layanan cepat</h2><div id="chips"></div></div>
+ </aside>
+ <section class="chat-card">
+  <div id="chat" role="log" aria-live="polite"></div>
+  <form id="form" autocomplete="off">
+   <button type="button" class="ico" id="mic" title="Bicara" aria-label="Input suara">🎤</button>
+   <input id="userInput" placeholder="Ketik pertanyaan layanan peradilan di sini…" aria-label="Pertanyaan">
+   <button type="button" class="ico on" id="voice" title="Suara bot aktif" aria-label="Aktif/nonaktifkan suara">🔊</button>
+   <button class="send">Kirim</button>
+  </form>
+ </section>
+</main>
+<footer>Informasi bersifat umum dan bukan nasihat hukum. Untuk kepastian, hubungi petugas Pengadilan Agama Kabupaten Lombok Utara.</footer>
+<br><center><a href="tutorial.html"><button class="send">Tutorial Aplikasi</button></a>&nbsp;&nbsp;&nbsp;<a href="pengembangan.html"><button class="send">Pengembangan Inovasi</button></a>
+
+<script>
+const $ = id => document.getElementById(id);
+const chat=$('chat'), input=$('userInput'), character=$('character'), stage=$('stage');
+let dataset={intents:[]}, idf={}, index=[], voiceOn=true, busy=false;
+
+const STOP=new Set('apa saja yang untuk dan atau cara bagaimana apakah dengan di ke dari itu ini adalah saya anda mau ingin bisa dapat harus perlu minta tolong tentang kah dong ya nya agar supaya jika mengajukan pengajuan syarat persyaratan prosedur'.split(' '));
+const SYN={gono:'harta',gini:'bersama',gonogini:'harta',talak:'cerai',pisah:'cerai',kawin:'nikah',perkawinan:'nikah',pernikahan:'nikah',berkas:'dokumen',surat:'dokumen',warisan:'waris',berapa:'biaya',ongkos:'biaya',tarif:'biaya'};
+
+function stem(w){
+  w=SYN[w]||w;
+  w=w.replace(/(kan|lah|nya|an|i)$/,'').replace(/^(meng|meny|mem|men|me|ber|per|pen|peng|pe|di|ter|se)/,'');
+  return SYN[w]||w;
+}
+function tokens(s,keepStop){
+  return s.toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(Boolean)
+    .filter(w=>keepStop||!STOP.has(w)).map(stem).filter(w=>w.length>1);
+}
+function buildIndex(){
+  index=[];const df={};
+  dataset.intents.forEach((it,i)=>{
+    const texts=[...it.patterns,it.tag.replace(/_/g,' ')];
+    texts.forEach(t=>{const tk=[...new Set(tokens(t))];tk.forEach(w=>df[w]=(df[w]||0)+1);index.push({i,tk});});
+  });
+  const N=index.length;idf={};
+  for(const w in df) idf[w]=Math.log(1+N/df[w]);
+}
+function match(q){
+  const qt=[...new Set(tokens(q))];
+  if(!qt.length) return null;
+  const w=t=>idf[t]||1.5;
+  const qSum=qt.reduce((a,t)=>a+w(t),0);
+  let best={score:0,i:-1};
+  for(const p of index){
+    const set=new Set(p.tk), pSum=p.tk.reduce((a,t)=>a+w(t),0)||1;
+    const shared=qt.filter(t=>set.has(t)).reduce((a,t)=>a+w(t),0);
+    const score=0.65*(shared/qSum)+0.35*(shared/pSum);
+    if(score>best.score) best={score,i:p.i};
+  }
+  return best.score>=0.3?best:null;
+}
+
+const SMALL=[
+ [/^(halo|hai|hi|selamat (pagi|siang|sore|malam)|assalamualaikum|permisi)/i,'Halo, selamat datang. Saya asisten virtual Pengadilan Agama Kabupaten Lombok Utara. Silakan tanyakan persyaratan layanan, misalnya gugatan cerai atau isbat nikah.'],
+ [/terima kasih|makasih|thanks/i,'Sama-sama. Semoga informasinya bermanfaat. Jika ada pertanyaan lain, silakan ketik kembali.']
+];
+const FALLBACK='Maaf, saya belum menemukan jawaban untuk pertanyaan itu. Coba gunakan kata kunci layanan, misalnya "syarat gugatan cerai", atau pilih salah satu topik di bawah.';
+
+function humanize(t){return t.replace(/_/g,' ')}
+function showChips(list){
+  const box=$('chips');box.replaceChildren();
+  list.forEach(it=>{
+    const b=document.createElement('button');b.type='button';b.className='chip';
+    b.textContent=humanize(it.tag);b.onclick=()=>ask(it.patterns[0]);box.appendChild(b);
+  });
+}
+function randomIntents(n){return [...dataset.intents].sort(()=>Math.random()-.5).slice(0,n)}
+
+function addMsg(who,text){
+  const d=document.createElement('div');d.className='msg '+who;
+  const parts=who==='bot'?text.split(/\s(?=\d{1,2}\.\s)/):[text];
+  if(parts.length>2){
+    const intro=document.createElement('p');intro.textContent='Berikut persyaratan yang perlu disiapkan:';d.appendChild(intro);
+    const ol=document.createElement('ol');
+    parts.forEach(p=>{const li=document.createElement('li');li.textContent=p.replace(/^\d{1,2}\.\s*/,'');ol.appendChild(li)});
+    d.appendChild(ol);
+  }else d.textContent=text;
+  chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;
+}
+
+function setSpeaking(on){
+  character.src=on?'mouth-open.gif':'mouth-closed.gif';
+  stage.classList.toggle('speaking',on);
+  $('status').textContent=on?'Sedang berbicara…':'Siap membantu';
+}
+function speak(text){
+  if(!voiceOn) return;
+  const clean=text.replace(/(\d{1,2})\.\s/g,'nomor $1, ').replace(/\s+/g,' ');
+  stopSpeech();
+  if(window.responsiveVoice&&responsiveVoice.voiceSupport()){
+    responsiveVoice.speak(clean,'Indonesian Female',{onstart:()=>setSpeaking(true),onend:()=>setSpeaking(false),onerror:()=>setSpeaking(false)});
+  }else if('speechSynthesis' in window){
+    const u=new SpeechSynthesisUtterance(clean);u.lang='id-ID';
+    u.onstart=()=>setSpeaking(true);u.onend=u.onerror=()=>setSpeaking(false);
+    speechSynthesis.speak(u);
+  }
+}
+function stopSpeech(){
+  try{window.responsiveVoice&&responsiveVoice.cancel()}catch(e){}
+  if('speechSynthesis' in window) speechSynthesis.cancel();
+  setSpeaking(false);
+}
+
+function ask(q){
+  q=q.trim();if(!q||busy) return;
+  busy=true;addMsg('user',q);input.value='';stopSpeech();
+  const t=document.createElement('div');t.className='msg bot typing';t.innerHTML='<span></span><span></span><span></span>';
+  chat.appendChild(t);chat.scrollTop=chat.scrollHeight;
+  setTimeout(()=>{
+    t.remove();
+    let reply,sm=SMALL.find(s=>s[0].test(q)),m=sm?null:match(q);
+    if(sm) reply=sm[1];
+    else if(m){const r=dataset.intents[m.i].responses;reply=r[Math.floor(Math.random()*r.length)];showChips(randomIntents(4))}
+    else{reply=FALLBACK;showChips(randomIntents(6))}
+    addMsg('bot',reply);speak(reply);busy=false;input.focus();
+  },450);
+}
+
+$('form').addEventListener('submit',e=>{e.preventDefault();ask(input.value)});
+$('voice').onclick=function(){
+  voiceOn=!voiceOn;this.classList.toggle('on',voiceOn);this.textContent=voiceOn?'🔊':'🔇';
+  this.title=voiceOn?'Suara bot aktif':'Suara bot mati';if(!voiceOn) stopSpeech();
+};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){
+  const rec=new SR();rec.lang='id-ID';
+  rec.onresult=e=>{input.value=e.results[0][0].transcript;ask(input.value)};
+  rec.onend=()=>$('mic').classList.remove('on');
+  $('mic').onclick=()=>{try{rec.start();$('mic').classList.add('on')}catch(e){}};
+}else $('mic').style.display='none';
+
+fetch('dataset.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
+  dataset=d;buildIndex();showChips(randomIntents(6));
+}).catch(()=>addMsg('bot','Data layanan tidak dapat dimuat. Silakan muat ulang halaman.'));
+addMsg('bot','Selamat datang. Saya asisten virtual Pengadilan Agama Kabupaten Lombok Utara. Ketik pertanyaan Anda, tekan ikon mikrofon, atau pilih topik di bawah.');
+</script>
+</body>
+</html>
