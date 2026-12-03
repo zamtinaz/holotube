@@ -13,6 +13,16 @@
             ]
         },
         {
+            "tag": "nama",
+            "patterns": [
+                "Nama kamu siapa?",
+                "Siapa nama anda?"
+            ],
+            "responses": [
+                "Nama saya Viras, assisten Virtual Pengadilan Agama Kabupaten Lombok Utara"
+            ]
+        },		
+        {
             "tag": "Gugat_Waris",
             "patterns": [
                 "Apa saja persyaratan untuk mengajukan gugatan waris?",
